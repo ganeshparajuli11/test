@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipIQ Admin - User Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#FF6B2C',
+                            hover: '#FF5214',
+                            light: '#FFF4EF',
+                        },
+                        dark: {
+                            DEFAULT: '#1A1A1A',
+                            light: '#2D2D2D',
+                        },
+                        gray: {
+                            text: '#6B6B6B',
+                            border: '#E0E0E0',
+                            bg: '#F5F5F5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-bg">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="fixed top-0 left-0 h-screen w-64 bg-white border-r border-gray-border z-50">
+        <!-- Logo Area -->
+        <div class="h-16 flex items-center justify-center border-b border-gray-border">
+            <div class="w-32 h-10 bg-gray-200 rounded flex items-center justify-center text-gray-text text-sm">
+                [LOGO HERE]
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-6">
+            <ul class="space-y-1 px-3">
+                <!-- Dashboard -->
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                
+                <!-- Document Review -->
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-file-invoice w-5"></i>
+                        <span>Document Review</span>
+                        <span class="ml-auto bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">12</span>
+                    </a>
+                </li>
+                
+                <!-- User Management - ACTIVE -->
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-light text-primary font-medium transition-all">
+                        <i class="fas fa-users w-5"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-layer-group w-5"></i>
+                        <span>Tier Management</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-home w-5"></i>
+                        <span>Listings</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-gavel w-5"></i>
+                        <span>Bids</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-handshake w-5"></i>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                
+                <li class="pt-4 border-t border-gray-border mt-4">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- User Profile at Bottom -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-border">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-semibold">
+                    AD
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-dark">Admin User</p>
+                    <p class="text-xs text-gray-text">admin@flipiq.com</p>
+                </div>
+                <button class="text-gray-text hover:text-dark">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen">
+        
+        <!-- Top Header Bar -->
+        <header class="bg-white border-b border-gray-border sticky top-0 z-40">
+            <div class="px-8 py-4 flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-dark">User Management</h1>
+                    <p class="text-sm text-gray-text mt-1">Manage users, tiers, and verification status</p>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Search Bar -->
+                    <div class="relative">
+                        <input type="text" placeholder="Search users..." class="w-64 pl-10 pr-4 py-2 border border-gray-border rounded-lg focus:outline-none focus:border-primary">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-text"></i>
+                    </div>
+                    
+                    <!-- Add User Button -->
+                    <button class="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg font-medium transition-all flex items-center gap-2">
+                        <i class="fas fa-user-plus"></i>
+                        Add User
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <button class="relative p-2 hover:bg-gray-100 rounded-lg transition-all">
+                        <i class="fas fa-bell text-gray-text text-xl"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-Navigation Tabs -->
+            <div class="px-8 border-t border-gray-border">
+                <div class="flex gap-6">
+                    <button class="px-4 py-3 text-sm font-medium text-primary border-b-2 border-primary">
+                        All Users
+                        <span class="ml-2 bg-primary text-white text-xs px-2 py-0.5 rounded-full">1,429</span>
+                    </button>
+                    <button class="px-4 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent hover:border-gray-300 transition-all">
+                        Tier 4 Certified
+                        <span class="ml-2 bg-primary-light text-primary text-xs px-2 py-0.5 rounded-full">115</span>
+                    </button>
+                    <button class="px-4 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent hover:border-gray-300 transition-all">
+                        Pending Verification
+                        <span class="ml-2 bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded-full">48</span>
+                    </button>
+                    <button class="px-4 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent hover:border-gray-300 transition-all">
+                        Suspended
+                        <span class="ml-2 bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded-full">7</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Summary Cards -->
+        <div class="p-8 pb-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                
+                <!-- Total Users -->
+                <div class="bg-white rounded-xl p-6 border border-gray-border hover:shadow-lg transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center">
+                            <i class="fas fa-users text-blue-600 text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded-full">+8%</span>
+                    </div>
+                    <h3 class="text-gray-text text-sm font-medium mb-1">Total Users</h3>
+                    <p class="text-3xl font-bold text-dark mb-2">1,429</p>
+                    <p class="text-xs text-gray-text">
+                        <span class="text-blue-600 font-medium">+96</span> from last month
+                    </p>
+                </div>
+
+                <!-- Active Users (30d) -->
+                <div class="bg-white rounded-xl p-6 border border-gray-border hover:shadow-lg transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center">
+                            <i class="fas fa-user-check text-green-600 text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">+12%</span>
+                    </div>
+                    <h3 class="text-gray-text text-sm font-medium mb-1">Active Users (30d)</h3>
+                    <p class="text-3xl font-bold text-dark mb-2">1,124</p>
+                    <p class="text-xs text-gray-text">
+                        <span class="text-green-600 font-medium">78.6%</span> activity rate
+                    </p>
+                </div>
+
+                <!-- New Users This Month -->
+                <div class="bg-white rounded-xl p-6 border border-gray-border hover:shadow-lg transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-primary-light flex items-center justify-center">
+                            <i class="fas fa-user-plus text-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-primary bg-primary-light px-2 py-1 rounded-full">+15%</span>
+                    </div>
+                    <h3 class="text-gray-text text-sm font-medium mb-1">New Users (Nov 2025)</h3>
+                    <p class="text-3xl font-bold text-dark mb-2">96</p>
+                    <p class="text-xs text-gray-text">
+                        <span class="text-primary font-medium">3.2/day</span> avg signup rate
+                    </p>
+                </div>
+
+                <!-- Pending Verifications -->
+                <div class="bg-white rounded-xl p-6 border border-gray-border hover:shadow-lg transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-yellow-50 flex items-center justify-center">
+                            <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                        </div>
+                        <span class="text-xs font-medium text-yellow-600 bg-yellow-50 px-2 py-1 rounded-full">Action Needed</span>
+                    </div>
+                    <h3 class="text-gray-text text-sm font-medium mb-1">Pending Verifications</h3>
+                    <p class="text-3xl font-bold text-dark mb-2">48</p>
+                    <p class="text-xs text-gray-text">
+                        <span class="text-yellow-600 font-medium">12</span> awaiting review
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Advanced Filters -->
+        <div class="px-8 pb-6">
+            <div class="bg-white rounded-xl border border-gray-border p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-bold text-dark flex items-center gap-2">
+                        <i class="fas fa-filter text-primary"></i>
+                        Advanced Filters
+                    </h3>
+                    <button class="text-xs text-gray-text hover:text-primary transition-all">
+                        <i class="fas fa-redo mr-1"></i>
+                        Reset All Filters
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    
+                    <!-- Filter by Tier -->
+                    <div>
+                        <label class="block text-xs font-medium text-dark mb-2">Tier Level</label>
+                        <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                            <option>All Tiers</option>
+                            <option>Tier 0: Visitor</option>
+                            <option>Tier 1: Basic</option>
+                            <option>Tier 2: Verified</option>
+                            <option>Tier 3: Pro</option>
+                            <option>Tier 4: Certified Pro</option>
+                        </select>
+                    </div>
+
+                    <!-- Verification Status -->
+                    <div>
+                        <label class="block text-xs font-medium text-dark mb-2">Verification Status</label>
+                        <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                            <option>All Statuses</option>
+                            <option>Verified</option>
+                            <option>Pending Verification</option>
+                            <option>Rejected</option>
+                            <option>Not Started</option>
+                        </select>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div>
+                        <label class="block text-xs font-medium text-dark mb-2">Activity Level</label>
+                        <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                            <option>All Activity Levels</option>
+                            <option>Active (7 days)</option>
+                            <option>Moderate (30 days)</option>
+                            <option>Inactive (90+ days)</option>
+                            <option>New (&lt; 7 days)</option>
+                        </select>
+                    </div>
+
+                    <!-- Account Status -->
+                    <div>
+                        <label class="block text-xs font-medium text-dark mb-2">Account Status</label>
+                        <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                            <option>All Accounts</option>
+                            <option>Active</option>
+                            <option>Suspended</option>
+                            <option>Flagged</option>
+                            <option>Deleted</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    
+                    <!-- Date Range -->
+                    <div>
+                        <label class="block text-xs font-medium text-dark mb-2">Date Joined</label>
+                        <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                            <option>All Time</option>
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                            <option>Last 6 months</option>
+                            <option>Last year</option>
+                            <option>Custom range...</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div>
+                        <label class="block text-xs font-medium text-dark mb-2">Sort By</label>
+                        <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                            <option>Date Joined (Newest)</option>
+                            <option>Date Joined (Oldest)</option>
+                            <option>Name (A-Z)</option>
+                            <option>Name (Z-A)</option>
+                            <option>Last Active (Recent)</option>
+                            <option>Last Active (Oldest)</option>
+                            <option>Tier (High to Low)</option>
+                            <option>Tier (Low to High)</option>
+                        </select>
+                    </div>
+
+                    <!-- Apply Filters Button -->
+                    <div class="flex items-end">
+                        <button class="w-full bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-medium transition-all">
+                            <i class="fas fa-check mr-2"></i>
+                            Apply Filters
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulk Actions Bar -->
+        <div class="px-8 pb-6">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                    <span class="text-sm font-medium text-dark">
+                        <span class="text-primary">5</span> users selected
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 bg-white border border-gray-border rounded-lg text-sm font-medium text-dark hover:bg-gray-50 transition-all">
+                        <i class="fas fa-download mr-2"></i>
+                        Export Selected
+                    </button>
+                    <button class="px-4 py-2 bg-white border border-gray-border rounded-lg text-sm font-medium text-dark hover:bg-gray-50 transition-all">
+                        <i class="fas fa-layer-group mr-2"></i>
+                        Bulk Tier Update
+                    </button>
+                    <button class="px-4 py-2 bg-white border border-gray-border rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-all">
+                        <i class="fas fa-ban mr-2"></i>
+                        Bulk Suspend
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Table -->
+        <div class="px-8 pb-8">
+            <div class="bg-white rounded-xl border border-gray-border overflow-hidden">
+                
+                <!-- Table Header -->
+                <div class="px-6 py-4 border-b border-gray-border flex items-center justify-between bg-gray-50">
+                    <div class="flex items-center gap-4">
+                        <h3 class="text-sm font-semibold text-dark">Showing 20 of 1,429 users</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="text-xs text-gray-text hover:text-primary transition-all">
+                            <i class="fas fa-download mr-2"></i>Export All
+                        </button>
+                        <button class="text-xs text-gray-text hover:text-primary transition-all">
+                            <i class="fas fa-columns mr-2"></i>Customize Columns
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-border">
+                            <tr>
+                                <th class="px-6 py-3 text-left">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase tracking-wider">User</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase tracking-wider">Tier</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase tracking-wider">Verification</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase tracking-wider">Activity</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase tracking-wider">Joined</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase tracking-wider">Last Login</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-border">
+                            
+                            <!-- User Row 1 - Tier 4 Certified Pro -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-semibold text-sm">
+                                            JD
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-dark">John Doe</p>
+                                            <p class="text-xs text-gray-text">john.doe@email.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-light text-primary">
+                                        <i class="fas fa-crown mr-1"></i>
+                                        Tier 4: Certified
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        <i class="fas fa-check-circle mr-1"></i>
+                                        Verified
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm text-dark font-medium">Active</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text mt-1">2 hours ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Mar 15, 2025</p>
+                                    <p class="text-xs text-gray-text">8 months ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Nov 11, 2025</p>
+                                    <p class="text-xs text-gray-text">2 hours ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 hover:bg-blue-50 rounded-lg transition-all" title="View Profile">
+                                            <i class="fas fa-eye text-blue-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-yellow-50 rounded-lg transition-all" title="Edit Tier">
+                                            <i class="fas fa-edit text-yellow-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-red-50 rounded-lg transition-all" title="Suspend">
+                                            <i class="fas fa-ban text-red-600"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- User Row 2 - Tier 3 Pro -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-semibold text-sm">
+                                            SM
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-dark">Sarah Martinez</p>
+                                            <p class="text-xs text-gray-text">sarah.m@investco.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                        <i class="fas fa-star mr-1"></i>
+                                        Tier 3: Pro
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        <i class="fas fa-check-circle mr-1"></i>
+                                        Verified
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm text-dark font-medium">Active</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text mt-1">1 day ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Jun 22, 2025</p>
+                                    <p class="text-xs text-gray-text">5 months ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Nov 10, 2025</p>
+                                    <p class="text-xs text-gray-text">1 day ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 hover:bg-blue-50 rounded-lg transition-all" title="View Profile">
+                                            <i class="fas fa-eye text-blue-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-yellow-50 rounded-lg transition-all" title="Edit Tier">
+                                            <i class="fas fa-edit text-yellow-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-red-50 rounded-lg transition-all" title="Suspend">
+                                            <i class="fas fa-ban text-red-600"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- User Row 3 - Tier 2 Verified -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold text-sm">
+                                            MC
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-dark">Michael Chen</p>
+                                            <p class="text-xs text-gray-text">mchen@gmail.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        <i class="fas fa-shield-alt mr-1"></i>
+                                        Tier 2: Verified
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        <i class="fas fa-check-circle mr-1"></i>
+                                        Verified
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                                        <span class="text-sm text-dark font-medium">Moderate</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text mt-1">3 days ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Aug 10, 2025</p>
+                                    <p class="text-xs text-gray-text">3 months ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Nov 8, 2025</p>
+                                    <p class="text-xs text-gray-text">3 days ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 hover:bg-blue-50 rounded-lg transition-all" title="View Profile">
+                                            <i class="fas fa-eye text-blue-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-yellow-50 rounded-lg transition-all" title="Edit Tier">
+                                            <i class="fas fa-edit text-yellow-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-red-50 rounded-lg transition-all" title="Suspend">
+                                            <i class="fas fa-ban text-red-600"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- User Row 4 - Tier 2 Pending Verification -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-semibold text-sm">
+                                            AP
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-dark">Amanda Park</p>
+                                            <p class="text-xs text-gray-text">apark@realestate.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        <i class="fas fa-shield-alt mr-1"></i>
+                                        Tier 2: Verified
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        Pending
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm text-dark font-medium">Active</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text mt-1">Today</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Oct 5, 2025</p>
+                                    <p class="text-xs text-gray-text">1 month ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Nov 11, 2025</p>
+                                    <p class="text-xs text-gray-text">Today</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 hover:bg-blue-50 rounded-lg transition-all" title="View Profile">
+                                            <i class="fas fa-eye text-blue-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-yellow-50 rounded-lg transition-all" title="Edit Tier">
+                                            <i class="fas fa-edit text-yellow-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-red-50 rounded-lg transition-all" title="Suspend">
+                                            <i class="fas fa-ban text-red-600"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- User Row 5 - Tier 1 Basic -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-gray-400 flex items-center justify-center text-white font-semibold text-sm">
+                                            RW
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-dark">Robert Wilson</p>
+                                            <p class="text-xs text-gray-text">rwilson@investments.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                        <i class="fas fa-user mr-1"></i>
+                                        Tier 1: Basic
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                                        <i class="fas fa-minus-circle mr-1"></i>
+                                        Not Started
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm text-dark font-medium">New</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text mt-1">Today</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Nov 11, 2025</p>
+                                    <p class="text-xs text-gray-text">Today</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Nov 11, 2025</p>
+                                    <p class="text-xs text-gray-text">Today</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 hover:bg-blue-50 rounded-lg transition-all" title="View Profile">
+                                            <i class="fas fa-eye text-blue-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-yellow-50 rounded-lg transition-all" title="Edit Tier">
+                                            <i class="fas fa-edit text-yellow-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-red-50 rounded-lg transition-all" title="Suspend">
+                                            <i class="fas fa-ban text-red-600"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- User Row 6 - Suspended Account -->
+                            <tr class="hover:bg-gray-50 transition-colors bg-red-50">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white font-semibold text-sm">
+                                            DL
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-dark">David Lee</p>
+                                            <p class="text-xs text-gray-text">dlee@example.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                        <i class="fas fa-user mr-1"></i>
+                                        Tier 1: Basic
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        <i class="fas fa-times-circle mr-1"></i>
+                                        Rejected
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="text-sm text-dark font-medium">Suspended</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text mt-1">7 days ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Sep 20, 2025</p>
+                                    <p class="text-xs text-gray-text">2 months ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-dark">Nov 4, 2025</p>
+                                    <p class="text-xs text-gray-text">7 days ago</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 hover:bg-blue-50 rounded-lg transition-all" title="View Profile">
+                                            <i class="fas fa-eye text-blue-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-green-50 rounded-lg transition-all" title="Reactivate">
+                                            <i class="fas fa-check-circle text-green-600"></i>
+                                        </button>
+                                        <button class="p-2 hover:bg-red-50 rounded-lg transition-all" title="Delete">
+                                            <i class="fas fa-trash text-red-600"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="px-6 py-4 border-t border-gray-border flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <p class="text-sm text-gray-text">Showing <span class="font-medium text-dark">1-20</span> of <span class="font-medium text-dark">1,429</span> users</p>
+                        <select class="border border-gray-border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-primary">
+                            <option>20 per page</option>
+                            <option>50 per page</option>
+                            <option>100 per page</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="px-3 py-2 bg-primary text-white rounded-lg text-sm font-medium">1</button>
+                        <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">2</button>
+                        <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">3</button>
+                        <span class="px-3 py-2 text-sm text-gray-text">...</span>
+                        <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">72</button>
+                        <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

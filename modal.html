@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipIQ Admin - Edit User Tier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#FF6B2C',
+                            hover: '#FF5214',
+                            light: '#FFF4EF',
+                        },
+                        dark: {
+                            DEFAULT: '#1A1A1A',
+                            light: '#2D2D2D',
+                        },
+                        gray: {
+                            text: '#6B6B6B',
+                            border: '#E0E0E0',
+                            bg: '#F5F5F5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-overlay {
+            display: none;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-gray-bg">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="fixed top-0 left-0 h-screen w-64 bg-white border-r border-gray-border z-50">
+        <div class="h-16 flex items-center justify-center border-b border-gray-border">
+            <div class="w-32 h-10 bg-gray-200 rounded flex items-center justify-center text-gray-text text-sm">
+                [LOGO HERE]
+            </div>
+        </div>
+
+        <nav class="mt-6">
+            <ul class="space-y-1 px-3">
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-file-invoice w-5"></i>
+                        <span>Document Review</span>
+                        <span class="ml-auto bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">12</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-light text-primary font-medium transition-all">
+                        <i class="fas fa-users w-5"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-layer-group w-5"></i>
+                        <span>Tier Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-home w-5"></i>
+                        <span>Listings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-gavel w-5"></i>
+                        <span>Bids</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-handshake w-5"></i>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="pt-4 border-t border-gray-border mt-4">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-border">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-semibold">
+                    AD
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-dark">Admin User</p>
+                    <p class="text-xs text-gray-text">admin@flipiq.com</p>
+                </div>
+                <button class="text-gray-text hover:text-dark">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area (Background Page - User List) -->
+    <main class="ml-64 min-h-screen p-8">
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-dark">User Management</h1>
+            <p class="text-sm text-gray-text mt-1">Click "Edit Tier" button below to open modal</p>
+        </div>
+
+        <!-- Sample User Card with Edit Button -->
+        <div class="bg-white rounded-xl border border-gray-border p-6 max-w-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">
+                        JD
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-dark">John Doe</h3>
+                        <p class="text-sm text-gray-text">john.doe@email.com</p>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mt-2">
+                            <i class="fas fa-shield-alt mr-1"></i>
+                            Tier 2: Verified
+                        </span>
+                    </div>
+                </div>
+                <button onclick="openModal()" class="px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-lg font-medium transition-all">
+                    <i class="fas fa-edit mr-2"></i>
+                    Edit Tier
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL OVERLAY -->
+    <div id="tierModal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 z-[100] items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-white border-b border-gray-border px-8 py-6 flex items-center justify-between rounded-t-2xl">
+                <div>
+                    <h2 class="text-2xl font-bold text-dark flex items-center gap-3">
+                        <i class="fas fa-layer-group text-primary"></i>
+                        Edit User Tier
+                    </h2>
+                    <p class="text-sm text-gray-text mt-1">Change tier level and manage user access</p>
+                </div>
+                <button onclick="closeModal()" class="w-10 h-10 rounded-lg hover:bg-gray-100 transition-all flex items-center justify-center">
+                    <i class="fas fa-times text-gray-text text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-8">
+                
+                <!-- User Summary Card -->
+                <div class="bg-gradient-to-r from-primary-light to-white rounded-xl p-6 border border-gray-border mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">
+                            JD
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-dark">John Doe</h3>
+                            <p class="text-sm text-gray-text">john.doe@email.com</p>
+                            <div class="flex items-center gap-3 mt-2">
+                                <span class="text-sm text-gray-text">Current Tier:</span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    <i class="fas fa-shield-alt mr-1"></i>
+                                    Tier 2: Verified
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier Selection Grid -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                        <i class="fas fa-list text-primary"></i>
+                        Select New Tier
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        
+                        <!-- Tier 1: Basic -->
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="tier" value="1" class="peer sr-only">
+                            <div class="border-2 border-gray-border peer-checked:border-gray-400 peer-checked:bg-gray-50 rounded-xl p-4 transition-all hover:border-gray-300">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-user text-gray-600 text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-base font-bold text-dark mb-1">Tier 1: Basic</h4>
+                                        <p class="text-xs text-gray-text leading-relaxed">Email/phone verified, profile completed. Can submit bids but appears at bottom of queue.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Tier 2: Verified -->
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="tier" value="2" class="peer sr-only" checked>
+                            <div class="border-2 border-gray-border peer-checked:border-blue-500 peer-checked:bg-blue-50 rounded-xl p-4 transition-all hover:border-blue-300">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-base font-bold text-dark mb-1">Tier 2: Verified</h4>
+                                        <p class="text-xs text-gray-text leading-relaxed">Identity verified, proof of funds validated. Bids receive priority placement.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Tier 3: Pro -->
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="tier" value="3" class="peer sr-only">
+                            <div class="border-2 border-gray-border peer-checked:border-purple-500 peer-checked:bg-purple-50 rounded-xl p-4 transition-all hover:border-purple-300">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-star text-purple-600 text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-base font-bold text-dark mb-1">Tier 3: Pro</h4>
+                                        <p class="text-xs text-gray-text leading-relaxed">Enhanced verification, financial institution validation, track record verified. Near-top priority.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Tier 4: Certified Pro - SPECIAL -->
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="tier" value="4" class="peer sr-only">
+                            <div class="border-2 border-gray-border peer-checked:border-primary peer-checked:bg-primary-light rounded-xl p-4 transition-all hover:border-primary relative overflow-hidden">
+                                <!-- Special Badge -->
+                                <div class="absolute top-2 right-2">
+                                    <span class="bg-primary text-white text-xs px-2 py-1 rounded-full font-bold">
+                                        <i class="fas fa-crown mr-1"></i>
+                                        PREMIUM
+                                    </span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-crown text-white text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-base font-bold text-dark mb-1">Tier 4: Certified Pro</h4>
+                                        <p class="text-xs text-gray-text leading-relaxed">Manually assigned by FlipIQ. Highest priority, premium visibility, strategic partnership status.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                    </div>
+                </div>
+
+                <!-- Special Tier 4 Requirements Section (Show when Tier 4 selected) -->
+                <div id="tier4Requirements" class="hidden mb-6">
+                    <div class="bg-gradient-to-br from-primary-light via-yellow-50 to-white border-2 border-primary rounded-xl p-6">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-crown text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dark mb-1">Tier 4: Certified Pro Requirements</h3>
+                                <p class="text-sm text-gray-text">Verify the following criteria before assigning this tier</p>
+                            </div>
+                        </div>
+
+                        <!-- Requirements Checklist -->
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-border cursor-pointer hover:bg-gray-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary mt-0.5">
+                                <div>
+                                    <p class="text-sm font-medium text-dark">Verified transaction history</p>
+                                    <p class="text-xs text-gray-text">User has completed multiple successful transactions on platform</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-border cursor-pointer hover:bg-gray-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary mt-0.5">
+                                <div>
+                                    <p class="text-sm font-medium text-dark">Active platform engagement</p>
+                                    <p class="text-xs text-gray-text">User demonstrates consistent activity and high-quality participation</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-border cursor-pointer hover:bg-gray-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary mt-0.5">
+                                <div>
+                                    <p class="text-sm font-medium text-dark">References checked</p>
+                                    <p class="text-xs text-gray-text">Professional references validated and verified</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-border cursor-pointer hover:bg-gray-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary mt-0.5">
+                                <div>
+                                    <p class="text-sm font-medium text-dark">FlipIQ partnership agreement</p>
+                                    <p class="text-xs text-gray-text">Strategic partnership terms discussed and agreed upon</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Badge Preview -->
+                        <div class="mt-4 p-4 bg-white rounded-lg border border-primary">
+                            <p class="text-xs text-gray-text mb-2">User will see this badge:</p>
+                            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-bold bg-primary text-white shadow-lg">
+                                <i class="fas fa-crown mr-2"></i>
+                                Tier 4: Certified Pro
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reason for Change (Required) -->
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-dark mb-3 flex items-center gap-2">
+                        <i class="fas fa-comment-alt text-primary"></i>
+                        Reason for Tier Change
+                        <span class="text-red-600">*</span>
+                    </label>
+
+                    <select class="w-full border border-gray-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary mb-3">
+                        <option value="">Select a reason...</option>
+                        <option value="verification_approved">Verification documents approved</option>
+                        <option value="transaction_history">Strong transaction history demonstrated</option>
+                        <option value="strategic_partner">Strategic partner designation</option>
+                        <option value="manual_upgrade">Manual upgrade for special circumstances</option>
+                        <option value="performance">Exceptional platform performance</option>
+                        <option value="downgrade_violation">Downgrade due to policy violation</option>
+                        <option value="downgrade_request">Downgrade per user request</option>
+                        <option value="custom">Custom reason (specify below)</option>
+                    </select>
+
+                    <textarea class="w-full border border-gray-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary resize-none" rows="4" placeholder="Add detailed explanation for this tier change (required for audit trail)..."></textarea>
+                    <p class="text-xs text-gray-text mt-2">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        This reason will be logged in the user's verification history and visible to other admins.
+                    </p>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold text-dark mb-3 flex items-center gap-2">
+                        <i class="fas fa-bell text-primary"></i>
+                        Notification Settings
+                    </h3>
+
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-4 bg-gray-50 rounded-lg border border-gray-border cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary mt-0.5" checked>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-dark">Send email notification to user</p>
+                                <p class="text-xs text-gray-text mt-1">User will receive an email about their tier change</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-4 bg-gray-50 rounded-lg border border-gray-border cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary mt-0.5" checked>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-dark">Send in-app notification</p>
+                                <p class="text-xs text-gray-text mt-1">User will see a notification when they next log in</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Email Template Preview -->
+                    <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <p class="text-xs font-medium text-blue-800 mb-2">
+                            <i class="fas fa-eye mr-1"></i>
+                            Email Preview
+                        </p>
+                        <div class="text-xs text-blue-900">
+                            <p class="font-bold mb-2">Subject: Your FlipIQ Account Has Been Updated</p>
+                            <p class="leading-relaxed">
+                                Hi John,<br><br>
+                                Great news! Your FlipIQ account tier has been updated to <strong>Tier 2: Verified</strong>.<br><br>
+                                You now have access to enhanced features and priority bid placement.<br><br>
+                                Thank you for being a valued FlipIQ member!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer / Actions -->
+            <div class="sticky bottom-0 bg-gray-50 border-t border-gray-border px-8 py-6 flex items-center justify-between rounded-b-2xl">
+                <button onclick="closeModal()" class="px-6 py-3 border border-gray-border rounded-lg text-sm font-medium text-dark hover:bg-gray-100 transition-all">
+                    <i class="fas fa-times mr-2"></i>
+                    Cancel
+                </button>
+                <button class="px-6 py-3 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-bold transition-all shadow-lg">
+                    <i class="fas fa-save mr-2"></i>
+                    Save Tier Change
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('tierModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('tierModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show/hide Tier 4 requirements when Tier 4 is selected
+        document.querySelectorAll('input[name="tier"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const tier4Section = document.getElementById('tier4Requirements');
+                if (this.value === '4') {
+                    tier4Section.classList.remove('hidden');
+                } else {
+                    tier4Section.classList.add('hidden');
+                }
+            });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('tierModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipIQ Admin - User Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#FF6B2C',
+                            hover: '#FF5214',
+                            light: '#FFF4EF',
+                        },
+                        dark: {
+                            DEFAULT: '#1A1A1A',
+                            light: '#2D2D2D',
+                        },
+                        gray: {
+                            text: '#6B6B6B',
+                            border: '#E0E0E0',
+                            bg: '#F5F5F5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-bg">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="fixed top-0 left-0 h-screen w-64 bg-white border-r border-gray-border z-50">
+        <!-- Logo Area -->
+        <div class="h-16 flex items-center justify-center border-b border-gray-border">
+            <div class="w-32 h-10 bg-gray-200 rounded flex items-center justify-center text-gray-text text-sm">
+                [LOGO HERE]
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-6">
+            <ul class="space-y-1 px-3">
+                <!-- Dashboard -->
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                
+                <!-- Document Review -->
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-file-invoice w-5"></i>
+                        <span>Document Review</span>
+                        <span class="ml-auto bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">12</span>
+                    </a>
+                </li>
+                
+                <!-- User Management - ACTIVE -->
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-light text-primary font-medium transition-all">
+                        <i class="fas fa-users w-5"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-layer-group w-5"></i>
+                        <span>Tier Management</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-home w-5"></i>
+                        <span>Listings</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-gavel w-5"></i>
+                        <span>Bids</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-handshake w-5"></i>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                
+                <li class="pt-4 border-t border-gray-border mt-4">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-text hover:bg-gray-100 hover:text-dark transition-all">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- User Profile at Bottom -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-border">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-semibold">
+                    AD
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-dark">Admin User</p>
+                    <p class="text-xs text-gray-text">admin@flipiq.com</p>
+                </div>
+                <button class="text-gray-text hover:text-dark">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen">
+        
+        <!-- Top Header Bar -->
+        <header class="bg-white border-b border-gray-border sticky top-0 z-40">
+            <div class="px-8 py-4">
+                <div class="flex items-center justify-between mb-4">
+                    <!-- Back Button & Title -->
+                    <div class="flex items-center gap-4">
+                        <button class="w-10 h-10 rounded-lg border border-gray-border hover:bg-gray-100 transition-all flex items-center justify-center">
+                            <i class="fas fa-arrow-left text-gray-text"></i>
+                        </button>
+                        <div>
+                            <h1 class="text-2xl font-bold text-dark">User Profile</h1>
+                            <p class="text-sm text-gray-text mt-1">View and manage user details</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-3">
+                        <button class="px-4 py-2 border border-gray-border rounded-lg text-sm font-medium text-dark hover:bg-gray-100 transition-all">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Message User
+                        </button>
+                        <button class="px-4 py-2 border border-gray-border rounded-lg text-sm font-medium text-dark hover:bg-gray-100 transition-all">
+                            <i class="fas fa-edit mr-2"></i>
+                            Edit Profile
+                        </button>
+                        <button class="px-4 py-2 border border-red-300 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-all">
+                            <i class="fas fa-ban mr-2"></i>
+                            Suspend
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Header Card -->
+                <div class="bg-gradient-to-r from-primary-light to-white rounded-xl p-6 border border-gray-border mb-4">
+                    <div class="flex items-start gap-6">
+                        <!-- Avatar -->
+                        <div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center text-white font-bold text-3xl border-4 border-white shadow-lg">
+                            JD
+                        </div>
+
+                        <!-- User Info -->
+                        <div class="flex-1">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <h2 class="text-2xl font-bold text-dark mb-1">John Doe</h2>
+                                    <p class="text-sm text-gray-text">john.doe@email.com</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-primary text-white shadow-sm">
+                                        <i class="fas fa-crown mr-2"></i>
+                                        Tier 4: Certified Pro
+                                    </span>
+                                    <span class="inline-flex items-center px-3 py-2 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                        <i class="fas fa-check-circle mr-1"></i>
+                                        Active
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="grid grid-cols-5 gap-4 mt-4">
+                                <div class="bg-white rounded-lg p-3 border border-gray-border">
+                                    <p class="text-xs text-gray-text mb-1">Member Since</p>
+                                    <p class="text-sm font-bold text-dark">Mar 15, 2025</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-gray-border">
+                                    <p class="text-xs text-gray-text mb-1">Last Login</p>
+                                    <p class="text-sm font-bold text-dark">2 hours ago</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-gray-border">
+                                    <p class="text-xs text-gray-text mb-1">Total Bids</p>
+                                    <p class="text-sm font-bold text-dark">48</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-gray-border">
+                                    <p class="text-xs text-gray-text mb-1">Closed Deals</p>
+                                    <p class="text-sm font-bold text-dark">12</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-gray-border">
+                                    <p class="text-xs text-gray-text mb-1">Total Value</p>
+                                    <p class="text-sm font-bold text-dark">$3.2M</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="flex gap-1 border-b border-gray-border">
+                    <button onclick="switchTab('overview')" class="tab-btn px-6 py-3 text-sm font-medium text-primary border-b-2 border-primary" data-tab="overview">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Overview
+                    </button>
+                    <button onclick="switchTab('verification')" class="tab-btn px-6 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent" data-tab="verification">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        Verification History
+                    </button>
+                    <button onclick="switchTab('documents')" class="tab-btn px-6 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent" data-tab="documents">
+                        <i class="fas fa-file-alt mr-2"></i>
+                        Documents
+                    </button>
+                    <button onclick="switchTab('transactions')" class="tab-btn px-6 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent" data-tab="transactions">
+                        <i class="fas fa-exchange-alt mr-2"></i>
+                        Transactions
+                    </button>
+                    <button onclick="switchTab('activity')" class="tab-btn px-6 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent" data-tab="activity">
+                        <i class="fas fa-history mr-2"></i>
+                        Activity Log
+                    </button>
+                    <button onclick="switchTab('communication')" class="tab-btn px-6 py-3 text-sm font-medium text-gray-text hover:text-dark border-b-2 border-transparent" data-tab="communication">
+                        <i class="fas fa-comments mr-2"></i>
+                        Communication
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Content Container -->
+        <div class="p-8">
+
+            <!-- TAB 1: OVERVIEW -->
+            <div id="overview-tab" class="tab-content active">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left Column: Personal Info & Status -->
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- Personal Information Card -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-user text-primary"></i>
+                                Personal Information
+                            </h3>
+                            
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Full Name</label>
+                                    <p class="text-sm font-medium text-dark mt-1">John Doe</p>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Email Address</label>
+                                    <p class="text-sm font-medium text-dark mt-1">john.doe@email.com</p>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Phone Number</label>
+                                    <p class="text-sm font-medium text-dark mt-1">+1 (512) 555-0123</p>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Account Type</label>
+                                    <p class="text-sm font-medium text-dark mt-1">Individual Investor</p>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Location</label>
+                                    <p class="text-sm font-medium text-dark mt-1">Austin, TX</p>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Company Name</label>
+                                    <p class="text-sm font-medium text-dark mt-1">-</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-6 border-t border-gray-border">
+                                <label class="text-xs text-gray-text font-medium">Bio / Description</label>
+                                <p class="text-sm text-dark mt-2 leading-relaxed">
+                                    Experienced real estate investor specializing in fix-and-flip properties in the Austin metro area. Looking for distressed properties with high ROI potential. Quick closing capability with verified funding.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Platform Activity Summary -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-line text-primary"></i>
+                                Platform Activity Summary
+                            </h3>
+                            
+                            <div class="grid grid-cols-4 gap-4">
+                                <div class="bg-blue-50 rounded-lg p-4 text-center">
+                                    <p class="text-2xl font-bold text-blue-600 mb-1">48</p>
+                                    <p class="text-xs text-gray-text">Total Bids</p>
+                                </div>
+                                <div class="bg-green-50 rounded-lg p-4 text-center">
+                                    <p class="text-2xl font-bold text-green-600 mb-1">8</p>
+                                    <p class="text-xs text-gray-text">Active Bids</p>
+                                </div>
+                                <div class="bg-primary-light rounded-lg p-4 text-center">
+                                    <p class="text-2xl font-bold text-primary mb-1">12</p>
+                                    <p class="text-xs text-gray-text">Won Bids</p>
+                                </div>
+                                <div class="bg-purple-50 rounded-lg p-4 text-center">
+                                    <p class="text-2xl font-bold text-purple-600 mb-1">12</p>
+                                    <p class="text-xs text-gray-text">Closed Deals</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mt-4">
+                                <div class="border border-gray-border rounded-lg p-4">
+                                    <p class="text-xs text-gray-text mb-2">Total Transaction Value</p>
+                                    <p class="text-xl font-bold text-dark">$3,247,500</p>
+                                    <p class="text-xs text-green-600 mt-1">
+                                        <i class="fas fa-arrow-up mr-1"></i>
+                                        +$420K this month
+                                    </p>
+                                </div>
+                                <div class="border border-gray-border rounded-lg p-4">
+                                    <p class="text-xs text-gray-text mb-2">Average Deal Size</p>
+                                    <p class="text-xl font-bold text-dark">$270,625</p>
+                                    <p class="text-xs text-gray-text mt-1">Based on 12 closed deals</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buy Box Preferences -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-bullseye text-primary"></i>
+                                Buy Box Preferences
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Property Types</label>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="px-3 py-1 bg-primary-light text-primary text-xs font-medium rounded-full">Single Family</span>
+                                        <span class="px-3 py-1 bg-primary-light text-primary text-xs font-medium rounded-full">Townhouse</span>
+                                        <span class="px-3 py-1 bg-primary-light text-primary text-xs font-medium rounded-full">Condo</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Location Preferences</label>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">Austin, TX</span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">Round Rock, TX</span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">Cedar Park, TX</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="text-xs text-gray-text font-medium">Price Range</label>
+                                        <p class="text-sm font-medium text-dark mt-1">$150K - $500K</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-gray-text font-medium">Active Buy Boxes</label>
+                                        <p class="text-sm font-medium text-dark mt-1">3</p>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-gray-text font-medium">Notifications</label>
+                                        <p class="text-sm font-medium text-green-600 mt-1">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            Enabled
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Current Status -->
+                    <div class="space-y-6">
+                        
+                        <!-- Current Status Card -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-info-circle text-primary"></i>
+                                Current Status
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Current Tier</label>
+                                    <div class="mt-2">
+                                        <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-primary text-white">
+                                            <i class="fas fa-crown mr-2"></i>
+                                            Tier 4: Certified Pro
+                                        </span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Verification Status</label>
+                                    <div class="mt-2">
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            Fully Verified
+                                        </span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Account Status</label>
+                                    <div class="mt-2">
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            Active
+                                        </span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Member Since</label>
+                                    <p class="text-sm font-medium text-dark mt-1">March 15, 2025</p>
+                                    <p class="text-xs text-gray-text">8 months ago</p>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Last Login</label>
+                                    <p class="text-sm font-medium text-dark mt-1">Nov 11, 2025</p>
+                                    <p class="text-xs text-gray-text">2 hours ago</p>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-text font-medium">Login Frequency</label>
+                                    <p class="text-sm font-medium text-dark mt-1">5-7 times per week</p>
+                                    <p class="text-xs text-green-600">High engagement</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions Card -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-bolt text-primary"></i>
+                                Quick Actions
+                            </h3>
+                            
+                            <div class="space-y-2">
+                                <button class="w-full px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-envelope mr-2"></i>
+                                    Send Message
+                                </button>
+                                <button class="w-full px-4 py-2 border border-gray-border hover:bg-gray-50 text-dark rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-edit mr-2"></i>
+                                    Edit Profile
+                                </button>
+                                <button class="w-full px-4 py-2 border border-gray-border hover:bg-gray-50 text-dark rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-lock mr-2"></i>
+                                    Reset Password
+                                </button>
+                                <button class="w-full px-4 py-2 border border-yellow-300 hover:bg-yellow-50 text-yellow-700 rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-ban mr-2"></i>
+                                    Suspend Account
+                                </button>
+                                <button class="w-full px-4 py-2 border border-red-300 hover:bg-red-50 text-red-600 rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-trash mr-2"></i>
+                                    Delete Account
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 2: VERIFICATION HISTORY -->
+            <div id="verification-tab" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left Column: Timeline & History -->
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- Tier Progression Timeline -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-6 flex items-center gap-2">
+                                <i class="fas fa-layer-group text-primary"></i>
+                                Tier Progression Timeline
+                            </h3>
+                            
+                            <!-- Timeline -->
+                            <div class="space-y-6">
+                                
+                                <!-- Tier 4 - Current -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                                            <i class="fas fa-crown"></i>
+                                        </div>
+                                        <div class="w-0.5 h-full bg-primary mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-6">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <div>
+                                                <h4 class="text-base font-bold text-dark">Tier 4: Certified Pro</h4>
+                                                <p class="text-sm text-gray-text">Manually assigned by FlipIQ Admin</p>
+                                            </div>
+                                            <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">CURRENT</span>
+                                        </div>
+                                        <p class="text-sm text-gray-text mb-2">
+                                            <i class="fas fa-calendar mr-2"></i>
+                                            September 15, 2025
+                                        </p>
+                                        <p class="text-sm text-gray-text">
+                                            <i class="fas fa-user mr-2"></i>
+                                            Approved by: Admin Sarah Johnson
+                                        </p>
+                                        <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                                            <p class="text-xs text-blue-800">
+                                                <i class="fas fa-info-circle mr-1"></i>
+                                                <strong>Reason:</strong> Strategic partner with excellent track record. 12 successful transactions, verified institutional backing, and strong market presence.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tier 3 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-white">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <div class="w-0.5 h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-6">
+                                        <h4 class="text-base font-bold text-dark mb-1">Tier 3: Pro</h4>
+                                        <p class="text-sm text-gray-text mb-2">
+                                            <i class="fas fa-calendar mr-2"></i>
+                                            June 22, 2025
+                                        </p>
+                                        <p class="text-sm text-gray-text">
+                                            <i class="fas fa-user mr-2"></i>
+                                            Approved by: Admin Mike Chen
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Tier 2 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div class="w-0.5 h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-6">
+                                        <h4 class="text-base font-bold text-dark mb-1">Tier 2: Verified</h4>
+                                        <p class="text-sm text-gray-text mb-2">
+                                            <i class="fas fa-calendar mr-2"></i>
+                                            March 17, 2025
+                                        </p>
+                                        <p class="text-sm text-gray-text">
+                                            <i class="fas fa-user mr-2"></i>
+                                            Approved by: Admin David Lee
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Tier 1 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-12 h-12 rounded-full bg-gray-400 flex items-center justify-center text-white">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-base font-bold text-dark mb-1">Tier 1: Basic</h4>
+                                        <p class="text-sm text-gray-text mb-2">
+                                            <i class="fas fa-calendar mr-2"></i>
+                                            March 15, 2025
+                                        </p>
+                                        <p class="text-sm text-gray-text">
+                                            Account created
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Verification Attempts Table -->
+                        <div class="bg-white rounded-xl border border-gray-border">
+                            <div class="px-6 py-4 border-b border-gray-border bg-gray-50">
+                                <h3 class="text-lg font-bold text-dark flex items-center gap-2">
+                                    <i class="fas fa-file-alt text-primary"></i>
+                                    Verification Attempts History
+                                </h3>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50 border-b border-gray-border">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Date</th>
+                                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Document Type</th>
+                                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Target Tier</th>
+                                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Reviewed By</th>
+                                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-border">
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4 text-sm text-dark">Sep 15, 2025</td>
+                                            <td class="px-6 py-4 text-sm text-dark">Manual Assignment</td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary-light text-primary">
+                                                    Tier 4
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                    <i class="fas fa-check-circle mr-1"></i>
+                                                    Approved
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-text">Admin Sarah</td>
+                                            <td class="px-6 py-4">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4 text-sm text-dark">Jun 22, 2025</td>
+                                            <td class="px-6 py-4 text-sm text-dark">Bank Statement</td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800">
+                                                    Tier 3
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                    <i class="fas fa-check-circle mr-1"></i>
+                                                    Approved
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-text">Admin Mike</td>
+                                            <td class="px-6 py-4">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4 text-sm text-dark">Mar 17, 2025</td>
+                                            <td class="px-6 py-4 text-sm text-dark">Identity Verification</td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                                                    Tier 2
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                    <i class="fas fa-check-circle mr-1"></i>
+                                                    Approved
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-text">Admin David</td>
+                                            <td class="px-6 py-4">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Manual Tier Override -->
+                    <div class="space-y-6">
+                        
+                        <!-- Manual Tier Override Card -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-edit text-primary"></i>
+                                Manual Tier Override
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-dark mb-2">Current Tier</label>
+                                    <div class="p-3 bg-primary-light rounded-lg">
+                                        <span class="text-sm font-bold text-primary">
+                                            <i class="fas fa-crown mr-2"></i>
+                                            Tier 4: Certified Pro
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-dark mb-2">Change To</label>
+                                    <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                                        <option value="">Select new tier...</option>
+                                        <option value="1">Tier 1: Basic</option>
+                                        <option value="2">Tier 2: Verified</option>
+                                        <option value="3">Tier 3: Pro</option>
+                                        <option value="4" selected>Tier 4: Certified Pro</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-dark mb-2">Reason for Override <span class="text-red-600">*</span></label>
+                                    <textarea class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary resize-none" rows="4" placeholder="Enter reason for tier change..."></textarea>
+                                </div>
+
+                                <button class="w-full bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg font-medium transition-all">
+                                    <i class="fas fa-save mr-2"></i>
+                                    Save Tier Change
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Special: Assign Tier 4 Certified Pro -->
+                        <div class="bg-gradient-to-br from-primary-light to-yellow-50 rounded-xl border-2 border-primary p-6">
+                            <div class="text-center mb-4">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-crown text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-dark mb-2">Assign Tier 4: Certified Pro</h3>
+                                <p class="text-sm text-gray-text">Manually upgrade this user to highest tier</p>
+                            </div>
+
+                            <div class="space-y-3 mb-4">
+                                <div class="flex items-start gap-2 text-sm">
+                                    <i class="fas fa-check text-green-600 mt-0.5"></i>
+                                    <span class="text-dark">Verified transaction history</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <i class="fas fa-check text-green-600 mt-0.5"></i>
+                                    <span class="text-dark">Active platform engagement</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <i class="fas fa-check text-green-600 mt-0.5"></i>
+                                    <span class="text-dark">Strategic partnership potential</span>
+                                </div>
+                            </div>
+
+                            <button class="w-full bg-primary hover:bg-primary-hover text-white px-4 py-3 rounded-lg font-bold transition-all shadow-lg">
+                                <i class="fas fa-crown mr-2"></i>
+                                Assign Tier 4: Certified Pro
+                            </button>
+                        </div>
+
+                        <!-- Override History -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-history text-primary"></i>
+                                Override History
+                            </h3>
+                            
+                            <div class="space-y-3">
+                                <div class="p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-start justify-between mb-1">
+                                        <p class="text-sm font-medium text-dark">Tier 3 → Tier 4</p>
+                                        <span class="text-xs text-gray-text">Sep 15, 2025</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text">By: Admin Sarah Johnson</p>
+                                    <p class="text-xs text-gray-text mt-1">Reason: Strategic partner designation</p>
+                                </div>
+
+                                <div class="p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-start justify-between mb-1">
+                                        <p class="text-sm font-medium text-dark">Tier 2 → Tier 3</p>
+                                        <span class="text-xs text-gray-text">Jun 22, 2025</span>
+                                    </div>
+                                    <p class="text-xs text-gray-text">By: Admin Mike Chen</p>
+                                    <p class="text-xs text-gray-text mt-1">Reason: Document verification approved</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 3: DOCUMENTS -->
+            <div id="documents-tab" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left Column: Document Grid -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-bold text-dark flex items-center gap-2">
+                                    <i class="fas fa-folder-open text-primary"></i>
+                                    Uploaded Documents
+                                </h3>
+                                <button class="px-4 py-2 border border-gray-border rounded-lg text-sm font-medium text-dark hover:bg-gray-50 transition-all">
+                                    <i class="fas fa-upload mr-2"></i>
+                                    Request New Document
+                                </button>
+                            </div>
+
+                            <!-- Document Grid -->
+                            <div class="grid grid-cols-2 gap-4">
+                                
+                                <!-- Document Card 1 - ID Front -->
+                                <div class="border border-gray-border rounded-lg p-4 hover:shadow-lg transition-all">
+                                    <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center mb-3">
+                                        <i class="fas fa-id-card text-4xl text-gray-400"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-dark mb-1">Identity Verification</h4>
+                                    <p class="text-xs text-gray-text mb-2">Driver's License - Front</p>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            Approved
+                                        </span>
+                                        <span class="text-xs text-gray-text">Mar 17, 2025</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="flex-1 px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded text-xs font-medium transition-all">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            View
+                                        </button>
+                                        <button class="px-3 py-1.5 border border-gray-border hover:bg-gray-50 rounded text-xs transition-all">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Document Card 2 - ID Back -->
+                                <div class="border border-gray-border rounded-lg p-4 hover:shadow-lg transition-all">
+                                    <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center mb-3">
+                                        <i class="fas fa-id-card text-4xl text-gray-400"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-dark mb-1">Identity Verification</h4>
+                                    <p class="text-xs text-gray-text mb-2">Driver's License - Back</p>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            Approved
+                                        </span>
+                                        <span class="text-xs text-gray-text">Mar 17, 2025</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="flex-1 px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded text-xs font-medium transition-all">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            View
+                                        </button>
+                                        <button class="px-3 py-1.5 border border-gray-border hover:bg-gray-50 rounded text-xs transition-all">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Document Card 3 - Bank Statement -->
+                                <div class="border border-gray-border rounded-lg p-4 hover:shadow-lg transition-all">
+                                    <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center mb-3">
+                                        <i class="fas fa-file-invoice-dollar text-4xl text-gray-400"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-dark mb-1">Proof of Funds</h4>
+                                    <p class="text-xs text-gray-text mb-2">Bank Statement - June 2025</p>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            Approved
+                                        </span>
+                                        <span class="text-xs text-gray-text">Jun 22, 2025</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="flex-1 px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded text-xs font-medium transition-all">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            View
+                                        </button>
+                                        <button class="px-3 py-1.5 border border-gray-border hover:bg-gray-50 rounded text-xs transition-all">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Document Card 4 - Business License -->
+                                <div class="border border-gray-border rounded-lg p-4 hover:shadow-lg transition-all">
+                                    <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center mb-3">
+                                        <i class="fas fa-building text-4xl text-gray-400"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-dark mb-1">Business Verification</h4>
+                                    <p class="text-xs text-gray-text mb-2">LLC Operating Agreement</p>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            Approved
+                                        </span>
+                                        <span class="text-xs text-gray-text">Sep 15, 2025</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="flex-1 px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded text-xs font-medium transition-all">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            View
+                                        </button>
+                                        <button class="px-3 py-1.5 border border-gray-border hover:bg-gray-50 rounded text-xs transition-all">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Document Summary -->
+                    <div class="space-y-6">
+                        
+                        <!-- Document Summary Card -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-pie text-primary"></i>
+                                Document Summary
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Total Uploaded</span>
+                                    <span class="text-lg font-bold text-dark">4</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Approved</span>
+                                    <span class="text-lg font-bold text-green-600">4</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Rejected</span>
+                                    <span class="text-lg font-bold text-red-600">0</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Pending Review</span>
+                                    <span class="text-lg font-bold text-yellow-600">0</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-6 border-t border-gray-border">
+                                <p class="text-xs text-green-600 text-center">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    All documents verified
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Request Additional Documents -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-file-upload text-primary"></i>
+                                Request Documents
+                            </h3>
+                            
+                            <div class="space-y-3">
+                                <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                                    <option>Select document type...</option>
+                                    <option>Identity Verification</option>
+                                    <option>Proof of Funds</option>
+                                    <option>Articles of Incorporation</option>
+                                    <option>Tax Returns</option>
+                                    <option>Other</option>
+                                </select>
+
+                                <textarea class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary resize-none" rows="3" placeholder="Add message to user (optional)..."></textarea>
+
+                                <button class="w-full bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg font-medium transition-all">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Send Request
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 4: TRANSACTIONS -->
+            <div id="transactions-tab" class="tab-content">
+                <div class="space-y-6">
+                    
+                    <!-- Transaction Stats -->
+                    <div class="grid grid-cols-4 gap-6">
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
+                                    <i class="fas fa-handshake text-green-600"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-text mb-1">Closed Deals</p>
+                            <p class="text-3xl font-bold text-dark">12</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-primary-light flex items-center justify-center">
+                                    <i class="fas fa-dollar-sign text-primary"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-text mb-1">Total Value</p>
+                            <p class="text-3xl font-bold text-dark">$3.2M</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
+                                    <i class="fas fa-chart-line text-blue-600"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-text mb-1">Avg Deal Size</p>
+                            <p class="text-3xl font-bold text-dark">$271K</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
+                                    <i class="fas fa-trophy text-purple-600"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-text mb-1">Win Rate</p>
+                            <p class="text-3xl font-bold text-dark">25%</p>
+                        </div>
+                    </div>
+
+                    <!-- Transaction History Table -->
+                    <div class="bg-white rounded-xl border border-gray-border">
+                        <div class="px-6 py-4 border-b border-gray-border bg-gray-50">
+                            <h3 class="text-lg font-bold text-dark flex items-center gap-2">
+                                <i class="fas fa-list text-primary"></i>
+                                Transaction History
+                            </h3>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50 border-b border-gray-border">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Date</th>
+                                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Property</th>
+                                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Amount</th>
+                                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Seller</th>
+                                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-text uppercase">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-border">
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 text-sm text-dark">Nov 8, 2025</td>
+                                        <td class="px-6 py-4">
+                                            <div>
+                                                <p class="text-sm font-medium text-dark">123 Main Street</p>
+                                                <p class="text-xs text-gray-text">Austin, TX 78701</p>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm font-bold text-dark">$425,000</td>
+                                        <td class="px-6 py-4 text-sm text-gray-text">Sarah Wilson</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <i class="fas fa-check-circle mr-1"></i>
+                                                Closed
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 text-sm text-dark">Oct 22, 2025</td>
+                                        <td class="px-6 py-4">
+                                            <div>
+                                                <p class="text-sm font-medium text-dark">456 Oak Avenue</p>
+                                                <p class="text-xs text-gray-text">Round Rock, TX 78664</p>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm font-bold text-dark">$312,500</td>
+                                        <td class="px-6 py-4 text-sm text-gray-text">Tom Harris</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <i class="fas fa-check-circle mr-1"></i>
+                                                Closed
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 text-sm text-dark">Sep 15, 2025</td>
+                                        <td class="px-6 py-4">
+                                            <div>
+                                                <p class="text-sm font-medium text-dark">789 Pine Street</p>
+                                                <p class="text-xs text-gray-text">Cedar Park, TX 78613</p>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm font-bold text-dark">$189,900</td>
+                                        <td class="px-6 py-4 text-sm text-gray-text">Lisa Martinez</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <i class="fas fa-check-circle mr-1"></i>
+                                                Closed
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 text-sm text-dark">Aug 30, 2025</td>
+                                        <td class="px-6 py-4">
+                                            <div>
+                                                <p class="text-sm font-medium text-dark">321 Elm Drive</p>
+                                                <p class="text-xs text-gray-text">Austin, TX 78704</p>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm font-bold text-dark">$278,000</td>
+                                        <td class="px-6 py-4 text-sm text-gray-text">David Lee</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <i class="fas fa-check-circle mr-1"></i>
+                                                Closed
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 text-sm text-dark">Jul 18, 2025</td>
+                                        <td class="px-6 py-4">
+                                            <div>
+                                                <p class="text-sm font-medium text-dark">654 Maple Court</p>
+                                                <p class="text-xs text-gray-text">Austin, TX 78702</p>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm font-bold text-dark">$395,000</td>
+                                        <td class="px-6 py-4 text-sm text-gray-text">James Brown</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <i class="fas fa-check-circle mr-1"></i>
+                                                Closed
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="px-6 py-4 border-t border-gray-border flex items-center justify-between">
+                            <p class="text-sm text-gray-text">Showing <span class="font-medium text-dark">1-5</span> of <span class="font-medium text-dark">12</span> transactions</p>
+                            <div class="flex items-center gap-2">
+                                <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="px-3 py-2 bg-primary text-white rounded-lg text-sm font-medium">1</button>
+                                <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">2</button>
+                                <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">3</button>
+                                <button class="px-3 py-2 border border-gray-border rounded-lg text-sm text-gray-text hover:bg-gray-100 transition-all">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 5: ACTIVITY LOG -->
+            <div id="activity-tab" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left Column: Activity Feed -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-bold text-dark flex items-center gap-2">
+                                    <i class="fas fa-stream text-primary"></i>
+                                    Activity Feed
+                                </h3>
+                                <select class="border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                                    <option>All Activities</option>
+                                    <option>Login Events</option>
+                                    <option>Bid Activities</option>
+                                    <option>Document Uploads</option>
+                                    <option>Profile Changes</option>
+                                    <option>Admin Actions</option>
+                                </select>
+                            </div>
+
+                            <!-- Activity Timeline -->
+                            <div class="space-y-4">
+                                
+                                <!-- Activity Item 1 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                            <i class="fas fa-sign-in-alt text-green-600"></i>
+                                        </div>
+                                        <div class="w-px h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-4">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">User logged in</p>
+                                            <span class="text-xs text-gray-text">2 hours ago</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">IP: 192.168.1.100 • Device: Chrome on macOS</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 2 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                            <i class="fas fa-gavel text-blue-600"></i>
+                                        </div>
+                                        <div class="w-px h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-4">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">Submitted bid on property</p>
+                                            <span class="text-xs text-gray-text">1 day ago</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">Property: 123 Main St, Austin, TX • Bid Amount: $425,000</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 3 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center">
+                                            <i class="fas fa-bullseye text-primary"></i>
+                                        </div>
+                                        <div class="w-px h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-4">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">Updated buy box preferences</p>
+                                            <span class="text-xs text-gray-text">3 days ago</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">Added Cedar Park, TX to location preferences</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 4 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
+                                            <i class="fas fa-crown text-yellow-600"></i>
+                                        </div>
+                                        <div class="w-px h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-4">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">Tier upgraded to Tier 4: Certified Pro</p>
+                                            <span class="text-xs text-gray-text">Sep 15, 2025</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">Admin Action by: Sarah Johnson • Reason: Strategic partner designation</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 5 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                            <i class="fas fa-file-upload text-purple-600"></i>
+                                        </div>
+                                        <div class="w-px h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-4">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">Uploaded business verification document</p>
+                                            <span class="text-xs text-gray-text">Sep 14, 2025</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">Document: LLC Operating Agreement • Status: Approved</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 6 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                            <i class="fas fa-handshake text-green-600"></i>
+                                        </div>
+                                        <div class="w-px h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-4">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">Deal closed successfully</p>
+                                            <span class="text-xs text-gray-text">Nov 8, 2025</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">Property: 123 Main St • Amount: $425,000 • Seller: Sarah Wilson</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 7 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                            <i class="fas fa-user-edit text-blue-600"></i>
+                                        </div>
+                                        <div class="w-px h-full bg-gray-200 mt-2"></div>
+                                    </div>
+                                    <div class="flex-1 pb-4">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">Updated profile information</p>
+                                            <span class="text-xs text-gray-text">Oct 5, 2025</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">Changed phone number and added bio description</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Item 8 -->
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                                            <i class="fas fa-star text-gray-600"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-start justify-between mb-1">
+                                            <p class="text-sm font-medium text-dark">Account created</p>
+                                            <span class="text-xs text-gray-text">Mar 15, 2025</span>
+                                        </div>
+                                        <p class="text-xs text-gray-text">Email verified and initial profile setup completed</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Load More Button -->
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-2 border border-gray-border rounded-lg text-sm font-medium text-dark hover:bg-gray-50 transition-all">
+                                    <i class="fas fa-chevron-down mr-2"></i>
+                                    Load More Activities
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Activity Filters & Stats -->
+                    <div class="space-y-6">
+                        
+                        <!-- Activity Stats -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-bar text-primary"></i>
+                                Activity Stats
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm text-gray-text">Login Events</span>
+                                        <span class="text-sm font-bold text-dark">248</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm text-gray-text">Bid Activities</span>
+                                        <span class="text-sm font-bold text-dark">48</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-500 h-2 rounded-full" style="width: 55%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm text-gray-text">Profile Updates</span>
+                                        <span class="text-sm font-bold text-dark">12</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 35%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm text-gray-text">Document Uploads</span>
+                                        <span class="text-sm font-bold text-dark">4</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-purple-500 h-2 rounded-full" style="width: 20%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date Range Filter -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-calendar text-primary"></i>
+                                Filter by Date
+                            </h3>
+                            
+                            <div class="space-y-3">
+                                <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                                    <option>Last 7 days</option>
+                                    <option>Last 30 days</option>
+                                    <option>Last 90 days</option>
+                                    <option>Last 6 months</option>
+                                    <option>Last year</option>
+                                    <option>All time</option>
+                                    <option>Custom range...</option>
+                                </select>
+
+                                <button class="w-full bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg font-medium transition-all">
+                                    <i class="fas fa-filter mr-2"></i>
+                                    Apply Filter
+                                </button>
+
+                                <button class="w-full border border-gray-border hover:bg-gray-50 text-dark px-4 py-2 rounded-lg font-medium transition-all">
+                                    <i class="fas fa-download mr-2"></i>
+                                    Export Activity Log
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 6: COMMUNICATION -->
+            <div id="communication-tab" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left Column: Messages & Notes -->
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- Message History -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-6 flex items-center gap-2">
+                                <i class="fas fa-envelope text-primary"></i>
+                                Message History
+                            </h3>
+
+                            <!-- Messages -->
+                            <div class="space-y-4">
+                                
+                                <!-- Message 1 - Sent by Admin -->
+                                <div class="flex gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
+                                        AD
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <p class="text-sm font-bold text-dark">Admin Sarah Johnson</p>
+                                                <span class="text-xs text-gray-text">Sep 15, 2025</span>
+                                            </div>
+                                            <p class="text-sm text-dark leading-relaxed">
+                                                Congratulations! We've upgraded your account to Tier 4: Certified Pro. This gives you highest priority on all bids and access to exclusive deals. Thank you for being a valued FlipIQ partner!
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Message 2 - Sent by User -->
+                                <div class="flex gap-3 flex-row-reverse">
+                                    <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
+                                        JD
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <p class="text-sm font-bold text-dark">John Doe</p>
+                                                <span class="text-xs text-gray-text">Sep 15, 2025</span>
+                                            </div>
+                                            <p class="text-sm text-dark leading-relaxed">
+                                                Thank you so much! I really appreciate the upgrade. Looking forward to continuing our partnership!
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Message 3 - System Notification -->
+                                <div class="flex gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gray-400 flex items-center justify-center text-white flex-shrink-0">
+                                        <i class="fas fa-bell"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <p class="text-sm font-bold text-dark">System Notification</p>
+                                                <span class="text-xs text-gray-text">Mar 17, 2025</span>
+                                            </div>
+                                            <p class="text-sm text-dark leading-relaxed">
+                                                Your identity verification has been approved! You're now a Tier 2: Verified user. You can now submit bids on properties.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Send New Message -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-paper-plane text-primary"></i>
+                                Send New Message
+                            </h3>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-dark mb-2">Message Template</label>
+                                    <select class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                                        <option>Select template or write custom...</option>
+                                        <option>Verification Approved</option>
+                                        <option>Verification Rejected</option>
+                                        <option>Document Request</option>
+                                        <option>Account Update</option>
+                                        <option>General Inquiry</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-dark mb-2">Message</label>
+                                    <textarea class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary resize-none" rows="6" placeholder="Type your message here..."></textarea>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <label class="flex items-center gap-2 text-sm text-gray-text">
+                                        <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary" checked>
+                                        Send email notification
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-text">
+                                        <input type="checkbox" class="w-4 h-4 text-primary border-gray-border rounded focus:ring-primary" checked>
+                                        Send in-app notification
+                                    </label>
+                                </div>
+
+                                <button class="w-full bg-primary hover:bg-primary-hover text-white px-4 py-3 rounded-lg font-medium transition-all">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Send Message
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Internal Notes -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-6 flex items-center gap-2">
+                                <i class="fas fa-sticky-note text-primary"></i>
+                                Internal Admin Notes
+                            </h3>
+
+                            <!-- Notes List -->
+                            <div class="space-y-4 mb-6">
+                                
+                                <!-- Note 1 -->
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white text-xs font-semibold">
+                                                SJ
+                                            </div>
+                                            <p class="text-sm font-bold text-dark">Sarah Johnson</p>
+                                        </div>
+                                        <span class="text-xs text-gray-text">Sep 15, 2025</span>
+                                    </div>
+                                    <p class="text-sm text-dark leading-relaxed">
+                                        Upgraded to Tier 4 based on excellent transaction history and strategic partnership potential. User has completed 12 successful deals with total value of $3.2M. Strong candidate for future collaborations.
+                                    </p>
+                                </div>
+
+                                <!-- Note 2 -->
+                                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-semibold">
+                                                MC
+                                            </div>
+                                            <p class="text-sm font-bold text-dark">Mike Chen</p>
+                                        </div>
+                                        <span class="text-xs text-gray-text">Jun 22, 2025</span>
+                                    </div>
+                                    <p class="text-sm text-dark leading-relaxed">
+                                        Bank statement verified for Tier 3 upgrade. User shows strong liquidity with $2M+ verified funds. Approved for Pro tier.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <!-- Add New Note -->
+                            <div>
+                                <label class="block text-sm font-medium text-dark mb-2">Add New Internal Note</label>
+                                <textarea class="w-full border border-gray-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary resize-none" rows="4" placeholder="Add a note visible only to admin team..."></textarea>
+                                <button class="mt-3 w-full bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-lg font-medium transition-all">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    Add Internal Note
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Communication Stats & Actions -->
+                    <div class="space-y-6">
+                        
+                        <!-- Communication Stats -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-pie text-primary"></i>
+                                Communication Stats
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Messages Sent</span>
+                                    <span class="text-lg font-bold text-dark">3</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Messages Received</span>
+                                    <span class="text-lg font-bold text-dark">2</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Support Tickets</span>
+                                    <span class="text-lg font-bold text-dark">0</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-text">Internal Notes</span>
+                                    <span class="text-lg font-bold text-dark">2</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-6 border-t border-gray-border">
+                                <p class="text-xs text-gray-text mb-1">Last Contact</p>
+                                <p class="text-sm font-medium text-dark">Sep 15, 2025</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Communication Actions -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-bolt text-primary"></i>
+                                Quick Actions
+                            </h3>
+                            
+                            <div class="space-y-2">
+                                <button class="w-full px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-envelope mr-2"></i>
+                                    Send Email
+                                </button>
+                                <button class="w-full px-4 py-2 border border-gray-border hover:bg-gray-50 text-dark rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-bell mr-2"></i>
+                                    Send Notification
+                                </button>
+                                <button class="w-full px-4 py-2 border border-gray-border hover:bg-gray-50 text-dark rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-file-upload mr-2"></i>
+                                    Request Documents
+                                </button>
+                                <button class="w-full px-4 py-2 border border-gray-border hover:bg-gray-50 text-dark rounded-lg text-sm font-medium transition-all">
+                                    <i class="fas fa-sticky-note mr-2"></i>
+                                    Add Internal Note
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Email History -->
+                        <div class="bg-white rounded-xl border border-gray-border p-6">
+                            <h3 class="text-lg font-bold text-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-inbox text-primary"></i>
+                                Email History
+                            </h3>
+                            
+                            <div class="space-y-3">
+                                <div class="p-3 bg-gray-50 rounded-lg">
+                                    <p class="text-sm font-medium text-dark mb-1">Tier 4 Upgrade Notification</p>
+                                    <p class="text-xs text-gray-text">Sent: Sep 15, 2025</p>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-2">
+                                        <i class="fas fa-check mr-1"></i>
+                                        Opened
+                                    </span>
+                                </div>
+
+                                <div class="p-3 bg-gray-50 rounded-lg">
+                                    <p class="text-sm font-medium text-dark mb-1">Verification Approved</p>
+                                    <p class="text-xs text-gray-text">Sent: Mar 17, 2025</p>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-2">
+                                        <i class="fas fa-check mr-1"></i>
+                                        Opened
+                                    </span>
+                                </div>
+
+                                <div class="p-3 bg-gray-50 rounded-lg">
+                                    <p class="text-sm font-medium text-dark mb-1">Welcome to FlipIQ</p>
+                                    <p class="text-xs text-gray-text">Sent: Mar 15, 2025</p>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-2">
+                                        <i class="fas fa-check mr-1"></i>
+                                        Opened
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Tab Switching Script -->
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active state from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('text-primary', 'border-primary');
+                btn.classList.add('text-gray-text', 'border-transparent');
+            });
+
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName + '-tab');
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+
+            // Add active state to clicked tab button
+            const selectedButton = document.querySelector(`[data-tab="${tabName}"]`);
+            if (selectedButton) {
+                selectedButton.classList.remove('text-gray-text', 'border-transparent');
+                selectedButton.classList.add('text-primary', 'border-primary');
+            }
+        }
+    </script>
+
+</body>
+</html>
